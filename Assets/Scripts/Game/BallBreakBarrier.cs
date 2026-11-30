@@ -9,5 +9,11 @@ public class BallBreakBarrier : MonoBehaviour
         {
             ball.DestroyBall();
         }
+
+        Peg peg = other.GetComponent<Peg>();
+        if(peg != null)
+        {
+            peg.BreakPeg(25);
+        }
     }
 }

@@ -24,7 +24,10 @@ public class ShootBall : MonoBehaviour
 
 
         Ball ballScript = Instantiate(bullet, firePoint.position, firePoint.rotation).GetComponent<Ball>();
-        if (ballScript != null)
+
+        bool isNotNull = ballScript != null ? true : false; //ternary operator for fun
+
+        if (isNotNull)
         {
             ballScript.AddBallForce(shootForce);
         }

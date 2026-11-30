@@ -10,9 +10,11 @@ public class GameHandler : MonoBehaviour
     }
     public GameState currentGameState;
 
+    public List<Rigidbody2D> pegRbs;
+
     [Header("Destroy Balls")]
     [SerializeField] private List<Peg> pegsToBreak;
-    [SerializeField] private float timeBetweenPegs;
+    [SerializeField] private float timeBetweenPegBreaks;
 
     [Space]
     [SerializeField] private AudioSource pegBreakSound;
@@ -27,30 +29,33 @@ public class GameHandler : MonoBehaviour
         else instance = this;
     }
     
-    public void AddPegToList(Peg pegToAdd)
+    public void AddPegToList(Peg _pegToAdd)
     {
-        if(!pegsToBreak.Contains(pegToAdd)) pegsToBreak.Add(pegToAdd);
+        if(!pegsToBreak.Contains(_pegToAdd)) pegsToBreak.Add(_pegToAdd);
     }
 
     private IEnumerator BreakMarkedPegs()
     {
         foreach(Peg peg in pegsToBreak)
         {
-            pegBreakSound.Play();
-            peg.BreakPeg();
-            yield return new WaitForSeconds(timeBetweenPegs);
+            if(peg != null)
+            {
+                pegBreakSound.Play();
+                peg.BreakPeg(10);
+                yield return new WaitForSeconds(timeBetweenPegBreaks);
+            }
         }
 
-        Debug.Log("Switching Game State Again");
         SwitchGameState(0);
     }
 
-    public void SwitchGameState(int state)
+    public void SwitchGameState(int _state)
     {
-        switch (state)
+        switch (_state)
         {
                 //aiming
             case 0:
+                TurnManager.instance.SwitchTurns(!TurnManager.instance.player1Turn);
                 pegsToBreak.Clear();
                 currentGameState = GameState.AIMING;
                 shootScript.canShoot = true;

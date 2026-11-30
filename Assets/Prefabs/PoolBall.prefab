@@ -147,9 +147,9 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0
-  m_GravityScale: 0.25
+  m_LinearDamping: 0.05
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
   m_Material: {fileID: 6200000, guid: b72074d84e74b264bbc0c3aae0972179, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
@@ -173,6 +173,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 801b947e70e33e7469732b648421b24d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball
+  minVelocity: 0.5
+  velocityCheckTime: 2
   rb: {fileID: 7468470805086888191}
   bounceLight: {fileID: 3893119922793556896, guid: e2326a025e30a02428e2e16de8eb5661, type: 3}
   hitStuffSound: {fileID: 2430752206834789484}

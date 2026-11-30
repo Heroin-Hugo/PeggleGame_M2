@@ -144,8 +144,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0641648813c8b644cbcca7aeeec86519, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Peg
-  destroyParticle: {fileID: 3530353598042410149, guid: 914d7374dbe426e4ba077714f1f26fd6, type: 3}
   markedForDestruction: 0
+  destroyParticle: {fileID: 3530353598042410149, guid: 914d7374dbe426e4ba077714f1f26fd6, type: 3}
+  addPointsTextObj: {fileID: 6463246749497201226, guid: 9c1bfbc0f44b3dc4a8a8e23a491ff5ae, type: 3}
   markedForDestructionIndicator: {fileID: 8493527323436357859}
 --- !u!50 &-7818276020313939499
 Rigidbody2D:
@@ -160,7 +161,7 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0.05
+  m_LinearDamping: 0.25
   m_AngularDamping: 0.05
   m_GravityScale: 0
   m_Material: {fileID: 6200000, guid: b72074d84e74b264bbc0c3aae0972179, type: 2}
