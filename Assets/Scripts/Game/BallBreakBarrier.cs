@@ -13,6 +13,7 @@ public class BallBreakBarrier : MonoBehaviour
         Peg peg = other.GetComponent<Peg>();
         if(peg != null)
         {
+            ComboManager.instance.AddComboValue(0.5f);
             peg.BreakPeg(25);
         }
     }

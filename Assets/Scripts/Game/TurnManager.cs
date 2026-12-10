@@ -6,8 +6,8 @@ public class TurnManager : MonoBehaviour
 
     [Tooltip("true = player 1 turn, false = player 2 turn")]
     public bool player1Turn = false;
-    public int player1Points;
-    public int player2Points;
+    public float player1Points;
+    public float player2Points;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI player1PointText;
@@ -37,11 +37,11 @@ public class TurnManager : MonoBehaviour
         }
     }
 
-    public void AddPoints(int _points)
+    public void AddPoints(float _points, bool _addToPlayer1)
     {
-        if (player1Turn)
+        if (_addToPlayer1)
         {
-            player1Points += _points;
+            player1Points += _points * ComboManager.instance.comboAmount;
             player1PointText.text = $"P1: {player1Points}P";
         }
         else

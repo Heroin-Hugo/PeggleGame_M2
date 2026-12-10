@@ -8,7 +8,7 @@ public class GameHandler : MonoBehaviour
     {
         AIMING, SHOOTING, BREAKING
     }
-    public GameState currentGameState;
+    public GameState currentGameState = GameState.AIMING;
 
     public List<Rigidbody2D> pegRbs;
 
@@ -23,15 +23,21 @@ public class GameHandler : MonoBehaviour
     [SerializeField] private ShootBall shootScript;
     public static GameHandler instance;
 
+    private Coroutine breakRoutine;
+
     private void Start()
     {
         if (instance != null && instance != this) Destroy(this);
         else instance = this;
+            
     }
     
     public void AddPegToList(Peg _pegToAdd)
     {
-        if(!pegsToBreak.Contains(_pegToAdd)) pegsToBreak.Add(_pegToAdd);
+        if (currentGameState != GameState.SHOOTING)
+            return;
+
+        if (!pegsToBreak.Contains(_pegToAdd)) pegsToBreak.Add(_pegToAdd);
     }
 
     private IEnumerator BreakMarkedPegs()
@@ -55,28 +61,49 @@ public class GameHandler : MonoBehaviour
         {
                 //aiming
             case 0:
-                TurnManager.instance.SwitchTurns(!TurnManager.instance.player1Turn);
-                pegsToBreak.Clear();
-                currentGameState = GameState.AIMING;
-                shootScript.canShoot = true;
+                StartAiming();
             break;
 
                 //shooting
             case 1:
-                currentGameState = GameState.SHOOTING;
-                shootScript.canShoot = false;
+                StartShooting();
             break;
 
-                //breaking
+            //breaking
             case 2:
-                currentGameState = GameState.BREAKING;
-                StartCoroutine(BreakMarkedPegs());
-            break;
+                StartBreaking();
+                break;
 
             default:
-                currentGameState = GameState.SHOOTING;
-                shootScript.canShoot = true;
+                StartShooting();
             break;
         }
+
+    }
+
+    private void StartBreaking()
+    {
+        currentGameState = GameState.BREAKING;
+        breakRoutine = StartCoroutine(BreakMarkedPegs());
+
+    }
+
+    private void StartAiming()
+    {
+        currentGameState = GameState.AIMING;
+
+        TurnManager.instance.SwitchTurns(!TurnManager.instance.player1Turn);
+
+
+        ComboManager.instance.ResetComboValue();
+        shootScript.canShoot = true;
+
+        if(pegsToBreak.Count > 0) pegsToBreak.Clear();
+    }
+
+    private void StartShooting()
+    {
+        currentGameState = GameState.SHOOTING;
+        shootScript.canShoot = false;
     }
 }

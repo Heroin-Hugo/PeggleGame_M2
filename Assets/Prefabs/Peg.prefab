@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6860472250695570963}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.56592, y: 0.52070004, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
@@ -144,7 +144,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0641648813c8b644cbcca7aeeec86519, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Peg
-  markedForDestruction: 0
   destroyParticle: {fileID: 3530353598042410149, guid: 914d7374dbe426e4ba077714f1f26fd6, type: 3}
   addPointsTextObj: {fileID: 6463246749497201226, guid: 9c1bfbc0f44b3dc4a8a8e23a491ff5ae, type: 3}
   markedForDestructionIndicator: {fileID: 8493527323436357859}
@@ -171,7 +170,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0

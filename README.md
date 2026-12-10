@@ -12,6 +12,7 @@ Ik had Peggle Extreme gespeeld.  Dat is gewoon peggle met een paar pop culture r
 
 # Het Idee: Pool Peggle.
 Het is een soort van pool. Je kan je pool queue (ding waarvan je schiet) bewegen met wasd. 
+![alt text](image.png)
 
 ---
 

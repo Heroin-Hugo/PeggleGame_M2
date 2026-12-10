@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
+    public static event Action onBallBreak;
+
     [Header("Has Stopped")]
     [SerializeField] private float minVelocity;
     [SerializeField] private float velocityCheckTime;
@@ -12,8 +14,8 @@ public class Ball : MonoBehaviour
     [SerializeField] private GameObject bounceLight;
     [SerializeField] private AudioSource hitStuffSound;
 
+    private bool shotFromPlayer1;
     private bool hasInvokedStop;
-
 
     private void Start() => GameHandler.instance.pegRbs.Add(rb);
     public void AddBallForce(float amount)
@@ -46,7 +48,7 @@ public class Ball : MonoBehaviour
         var peg = collision.gameObject.GetComponent<Peg>();
         if (peg != null)
         {
-            peg.MarkPeg();
+            peg.MarkPeg(TurnManager.instance.player1Turn);
             hitStuffSound.Play();
         }
     }
