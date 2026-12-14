@@ -7,7 +7,7 @@ public class BallBreakBarrier : MonoBehaviour
         Ball ball = other.GetComponent<Ball>();
         if (ball != null)
         {
-            ball.DestroyBall();
+            ball.DisableBall();
         }
 
         Peg peg = other.GetComponent<Peg>();

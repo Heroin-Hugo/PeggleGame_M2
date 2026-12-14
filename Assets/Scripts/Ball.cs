@@ -17,7 +17,23 @@ public class Ball : MonoBehaviour
     private bool shotFromPlayer1;
     private bool hasInvokedStop;
 
-    private void Start() => GameHandler.instance.pegRbs.Add(rb);
+    private void Start()
+    {
+      
+        ShootBall.onBallShoot += BallAwake;
+        GameHandler.instance.pegRbs.Add(rb);
+        BallAwake();
+    }
+
+    private void BallAwake()
+    {
+        //Debug.Log("Calling BallAwake");
+        var shootScript = References.instance.shootScript;
+
+        transform.SetPositionAndRotation(shootScript.firePoint.position, shootScript.firePoint.rotation);
+        rb.AddForce(transform.up * shootScript.shootForce, ForceMode2D.Impulse);
+    }
+
     public void AddBallForce(float amount)
     {
         rb.AddForce(transform.up * amount, ForceMode2D.Impulse);
@@ -39,7 +55,7 @@ public class Ball : MonoBehaviour
 
     private void CheckStopped()
     {
-        if (rb.linearVelocityX < minVelocity && rb.linearVelocityY < minVelocity) DestroyBall();
+        if (rb.linearVelocityX < minVelocity && rb.linearVelocityY < minVelocity) DisableBall();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -53,10 +69,10 @@ public class Ball : MonoBehaviour
         }
     }
 
-    public void DestroyBall()
+    public void DisableBall()
     {
-        GameHandler.instance.SwitchGameState(2);
-        Destroy(gameObject);
+        onBallBreak?.Invoke(); 
+        gameObject.SetActive(false);
     }
 
     public void ResetStopBool() => hasInvokedStop = true;

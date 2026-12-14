@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 
 public class Peg : MonoBehaviour
 {
+    public static event Action<Peg> onPegMark;
 
     [Header("Juice")]
     [SerializeField] private GameObject destroyParticle;
@@ -14,7 +16,7 @@ public class Peg : MonoBehaviour
     {
         shotFromPlayer1 = _shotFromPlayer1;
         markedForDestructionIndicator.SetActive(true);
-        GameHandler.instance.AddPegToList(this);
+        onPegMark?.Invoke(this);
     }
 
     public void BreakPeg(float _points)

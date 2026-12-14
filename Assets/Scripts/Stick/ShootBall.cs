@@ -3,9 +3,12 @@ using System;
 
 public class ShootBall : MonoBehaviour
 {
+    public static event Action onBallShoot;
     [SerializeField] private GameObject bullet;
-    [SerializeField] private float shootForce;
-    [SerializeField] private Transform firePoint;
+    private GameObject bulletObj;
+    [Space]
+    public float shootForce; //this and firePoint gets read by Ball.cs
+    public Transform firePoint;
     [Space]
     public bool canShoot = true;
 
@@ -19,17 +22,18 @@ public class ShootBall : MonoBehaviour
 
     private void Shoot()
     {
-        GameHandler.instance.SwitchGameState(1);
-        shootSound.Play();
-
-
-        Ball ballScript = Instantiate(bullet, firePoint.position, firePoint.rotation).GetComponent<Ball>();
-
-        bool isNotNull = ballScript != null ? true : false; //ternary operator for fun
-
-        if (isNotNull)
+        if (bulletObj == null)
         {
-            ballScript.AddBallForce(shootForce);
+            bulletObj = Instantiate(bullet, firePoint.position, Quaternion.identity);
+            bulletObj.SetActive(true);
         }
+        else
+        {
+            bulletObj.SetActive(true);
+        }
+
+         onBallShoot?.Invoke();
+
+        shootSound.Play();
     }
 }

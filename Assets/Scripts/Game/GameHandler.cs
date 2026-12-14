@@ -27,11 +27,18 @@ public class GameHandler : MonoBehaviour
 
     private void Start()
     {
-        if (instance != null && instance != this) Destroy(this);
+        if (instance != null && instance != this)
+        {
+            instance = null; instance = this; //genuinely no clue what the fuck happened but i got a billion errors if i didn't do this
+        }
         else instance = this;
-            
+
+
+        ShootBall.onBallShoot += StartShooting;
+        Peg.onPegMark += AddPegToList;
+        Ball.onBallBreak += StartBreaking;
     }
-    
+
     public void AddPegToList(Peg _pegToAdd)
     {
         if (currentGameState != GameState.SHOOTING)
@@ -42,6 +49,8 @@ public class GameHandler : MonoBehaviour
 
     private IEnumerator BreakMarkedPegs()
     {
+        bool hasStartedAiming = false;
+
         foreach(Peg peg in pegsToBreak)
         {
             if(peg != null)
@@ -52,38 +61,18 @@ public class GameHandler : MonoBehaviour
             }
         }
 
-        SwitchGameState(0);
-    }
-
-    public void SwitchGameState(int _state)
-    {
-        switch (_state)
+        if (!hasStartedAiming)
         {
-                //aiming
-            case 0:
-                StartAiming();
-            break;
-
-                //shooting
-            case 1:
-                StartShooting();
-            break;
-
-            //breaking
-            case 2:
-                StartBreaking();
-                break;
-
-            default:
-                StartShooting();
-            break;
+            StartAiming();
+            hasStartedAiming =  true;
         }
-
+        else Debug.Log("Already Started Aiming");
     }
 
     private void StartBreaking()
     {
         currentGameState = GameState.BREAKING;
+
         breakRoutine = StartCoroutine(BreakMarkedPegs());
 
     }
@@ -92,6 +81,7 @@ public class GameHandler : MonoBehaviour
     {
         currentGameState = GameState.AIMING;
 
+        Debug.Log("Started Aiming");
         TurnManager.instance.SwitchTurns(!TurnManager.instance.player1Turn);
 
 

@@ -25,15 +25,22 @@ public class TurnManager : MonoBehaviour
 
     public void SwitchTurns(bool _player1sTurn)
     {
-        player1Turn = _player1sTurn;
+        bool hasSwitched = false;
 
-        if(player1Turn)
+        if(!hasSwitched)
         {
-            currentTurnText.text = "Player 1's Turn";
-        }
-        else
-        {
-            currentTurnText.text = "Player 2's Turn";
+            player1Turn = _player1sTurn;
+
+            if(player1Turn)
+            {
+                currentTurnText.text = "Player 1's Turn";
+            }
+            else
+            {
+                currentTurnText.text = "Player 2's Turn";
+            }
+
+            hasSwitched = true;
         }
     }
 
