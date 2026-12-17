@@ -20,5 +20,9 @@ public class InputScript : MonoBehaviour
         right = map.FindAction("Right");
         left = map.FindAction("Left");
         shoot = map.FindAction("Shoot");
+
+        left.Enable();
+        right.Enable();
+        shoot.Enable();
     }
 }

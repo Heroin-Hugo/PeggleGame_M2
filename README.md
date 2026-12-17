@@ -20,4 +20,10 @@ Het is een soort van pool. Je kan je pool queue (ding waarvan je schiet) bewegen
 Ik heb besloten het 2 speler te maken. Wanneer je alleen speelt is het saai, maar met 2 spelers wordt het misschien leuk.
 Ik heb 2 speler support toegevoegd, ik test het later. Ik heb ervoor gezorgd dat rode ballen ook breken als ze de zwarte randjes aanraken, dat de witte bal breekt als die een seconde of 2 langzamer is dan een minmumsnelheid en als een bal breekt komt er nu een text met hoeveel punten het waard was (ballen in de hoeken schieten is meer waard dan ze normaal breken).
 
+---
+
+# 17-12-2026 Log:
+Ik ben afgelopen paar weken vergeten te loggen wat ik heb gedaan, maar nu is er een combo-systeem, betere textures, stabielere checks voor de bal, er wordt gebruikt gemaakt van het nieuwe input-systeem, je kan de cue bewegen met A & D, er is minder tight coupling en verbeterde UI.Verder is er een extreem primitieve win screen
+
+
 # Yeah

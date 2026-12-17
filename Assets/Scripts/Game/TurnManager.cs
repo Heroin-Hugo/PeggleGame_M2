@@ -12,7 +12,12 @@ public class TurnManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI player1PointText;
     [SerializeField] private TextMeshProUGUI player2PointText;
-    [SerializeField] private TextMeshProUGUI currentTurnText;
+    [SerializeField] private TextMeshProUGUI turnTextSmall;
+    [SerializeField] private TextMeshProUGUI turnTextBig;
+    [SerializeField] private Animator turnTextAnim;
+
+    [Header("Winning Game")]
+    [SerializeField] private GameObject winScreen;
 
     #region singleton
     public static TurnManager instance;
@@ -20,6 +25,19 @@ public class TurnManager : MonoBehaviour
     {
         if (instance != null && instance != this) Destroy(this);
         else instance = this;
+    }
+    #endregion
+
+    #region Action Events
+    private void OnEnable()
+    {
+        GameHandler.onGameWin += CountAndWin;
+    }
+
+    private void OnDisable()
+    {
+
+        GameHandler.onGameWin -= CountAndWin;
     }
     #endregion
 
@@ -33,11 +51,15 @@ public class TurnManager : MonoBehaviour
 
             if(player1Turn)
             {
-                currentTurnText.text = "Player 1's Turn";
+                turnTextAnim.Play("Player1");
+                turnTextSmall.text = "PLAYER 1'S TURN!";
+                turnTextBig.text = "PLAYER 1'S TURN!";
             }
             else
             {
-                currentTurnText.text = "Player 2's Turn";
+                turnTextAnim.Play("Player2");
+                turnTextSmall.text = "PLAYER 2'S TURN...";
+                turnTextBig.text = "PLAYER 2'S TURN!";
             }
 
             hasSwitched = true;
@@ -46,9 +68,11 @@ public class TurnManager : MonoBehaviour
 
     public void AddPoints(float _points, bool _addToPlayer1)
     {
+        _points = _points * ComboManager.instance.comboAmount;
+
         if (_addToPlayer1)
         {
-            player1Points += _points * ComboManager.instance.comboAmount;
+            player1Points += _points;
             player1PointText.text = $"P1: {player1Points}P";
         }
         else
@@ -56,5 +80,13 @@ public class TurnManager : MonoBehaviour
             player2Points += _points;
             player2PointText.text = $"P2: {player2Points}P";
         }
+    }
+
+    private void CountAndWin()
+    {
+        winScreen.SetActive(true);
+        if (player1Points > player2Points) Debug.Log("Player 1 has won!");
+        else if (player2Points > player1Points) Debug.Log("Player 2 has won!");
+        else Debug.Log("A Tie!?!?!?");
     }
 }

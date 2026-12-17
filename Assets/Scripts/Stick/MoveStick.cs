@@ -10,10 +10,7 @@ public class MoveStick : MonoBehaviour
     private InputScript input;
 
     private void Start() => input = InputScript.instance;
-    private void Update()
-    {
-        Movement();
-    }
+    private void Update() => Movement();
 
     private void Movement()
     {

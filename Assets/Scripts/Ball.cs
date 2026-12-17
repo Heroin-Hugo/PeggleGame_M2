@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
+    #region variables
     public static event Action onBallBreak;
 
     [Header("Has Stopped")]
@@ -16,37 +17,29 @@ public class Ball : MonoBehaviour
 
     private bool shotFromPlayer1;
     private bool hasInvokedStop;
+    [HideInInspector] public bool canBreak; //required in BallBreakBarrier.cs
+    private const float breakDelay = 0.1f;
+    #endregion
 
-    private void Start()
+    private void OnEnable()
     {
-      
-        ShootBall.onBallShoot += BallAwake;
-        GameHandler.instance.pegRbs.Add(rb);
-        BallAwake();
-    }
+        hasInvokedStop = false;
+        canBreak = false;
 
-    private void BallAwake()
-    {
-        //Debug.Log("Calling BallAwake");
         var shootScript = References.instance.shootScript;
 
         transform.SetPositionAndRotation(shootScript.firePoint.position, shootScript.firePoint.rotation);
         rb.AddForce(transform.up * shootScript.shootForce, ForceMode2D.Impulse);
+
+        Invoke(nameof(EnableBreak), breakDelay); //to prevent the ball from instantly breaking when shot in one of the holes    
     }
 
-    public void AddBallForce(float amount)
-    {
-        rb.AddForce(transform.up * amount, ForceMode2D.Impulse);
-    }
-
-    private void Update()
-    {
-        CheckVelocity();
-    }
 
     private void CheckVelocity()
     {
-        if(!hasInvokedStop && rb.linearVelocityX < minVelocity || rb.linearVelocityY < minVelocity)
+        //Debug.Log($"Ball Velocity: {rb.linearVelocity.magnitude}");
+
+        if(!hasInvokedStop && rb.linearVelocity.magnitude < minVelocity)
         {
             Invoke(nameof(CheckStopped), velocityCheckTime);
             hasInvokedStop = true;
@@ -55,7 +48,7 @@ public class Ball : MonoBehaviour
 
     private void CheckStopped()
     {
-        if (rb.linearVelocityX < minVelocity && rb.linearVelocityY < minVelocity) DisableBall();
+        if (rb.linearVelocity.magnitude < minVelocity) DisableBall();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -71,9 +64,14 @@ public class Ball : MonoBehaviour
 
     public void DisableBall()
     {
+        CancelInvoke();
         onBallBreak?.Invoke(); 
         gameObject.SetActive(false);
     }
 
     public void ResetStopBool() => hasInvokedStop = true;
+    private void EnableBreak() => canBreak = true;
+    private void Update() => CheckVelocity();
+    public void AddBallForce(float amount) => rb.AddForce(transform.up * amount, ForceMode2D.Impulse);
+
 }

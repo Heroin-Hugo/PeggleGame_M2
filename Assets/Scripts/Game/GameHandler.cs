@@ -1,16 +1,19 @@
 using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
+using System;
 
 public class GameHandler : MonoBehaviour
 {
+    public static event Action onGameWin;
     public enum GameState
     {
-        AIMING, SHOOTING, BREAKING
+        AIMING, SHOOTING, BREAKING, WINSCREEN
     }
     public GameState currentGameState = GameState.AIMING;
 
-    public List<Rigidbody2D> pegRbs;
+    [Header("Winning")]
+    [SerializeField] private int pegAmount;
 
     [Header("Destroy Balls")]
     [SerializeField] private List<Peg> pegsToBreak;
@@ -33,10 +36,20 @@ public class GameHandler : MonoBehaviour
         }
         else instance = this;
 
-
+    }
+    private void OnEnable()
+    {
         ShootBall.onBallShoot += StartShooting;
         Peg.onPegMark += AddPegToList;
+        Peg.onPegBreak +=OnPegBreak ;
         Ball.onBallBreak += StartBreaking;
+    }
+    private void OnDisable()
+    {
+        ShootBall.onBallShoot -= StartShooting;
+        Peg.onPegMark -= AddPegToList;
+        Peg.onPegBreak -= OnPegBreak;
+        Ball.onBallBreak -= StartBreaking;
     }
 
     public void AddPegToList(Peg _pegToAdd)
@@ -63,10 +76,23 @@ public class GameHandler : MonoBehaviour
 
         if (!hasStartedAiming)
         {
-            StartAiming();
+            Invoke(nameof(StartAiming), 1f);
             hasStartedAiming =  true;
         }
         else Debug.Log("Already Started Aiming");
+
+    }
+
+    private void OnPegBreak()
+    {
+        pegAmount--;
+        if (pegAmount <= 0) WinGame();
+    }
+
+    private void WinGame()
+    {
+        currentGameState = GameState.WINSCREEN;
+        onGameWin?.Invoke();
     }
 
     private void StartBreaking()
@@ -79,6 +105,8 @@ public class GameHandler : MonoBehaviour
 
     private void StartAiming()
     {
+        if (currentGameState == GameState.WINSCREEN) return;
+
         currentGameState = GameState.AIMING;
 
         Debug.Log("Started Aiming");
